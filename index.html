@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linear to Quadratic Graphs</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        
+        .section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            border: 2px solid #e9ecef;
+        }
+        
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .equation-builder {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .equation-builder input {
+            width: 80px;
+            padding: 10px;
+            font-size: 1em;
+            border: 3px solid #667eea;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            background: white;
+        }
+        
+        .equation-builder input:focus {
+            outline: none;
+            border-color: #5568d3;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .equation-builder .label {
+            color: #667eea;
+        }
+        
+        .equation-builder .symbol {
+            color: #333;
+        }
+        
+        .graph-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        canvas {
+            border: 3px solid #667eea;
+            border-radius: 10px;
+            background: white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .info-box {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .info-box h3 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+        
+        .info-box p {
+            color: #856404;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+        
+        .practice-section {
+            background: #e7f3ff;
+            border: 2px solid #2196F3;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .practice-section h3 {
+            color: #0d47a1;
+            margin-bottom: 15px;
+        }
+        
+        .problem {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #2196F3;
+        }
+        
+        .problem-header {
+            font-weight: bold;
+            color: #0d47a1;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+        
+        .problem-canvas {
+            border: 2px solid #2196F3;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            background: white;
+        }
+        
+        .answer-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+        
+        .answer-section input {
+            width: 70px;
+            padding: 8px;
+            border: 2px solid #2196F3;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 1em;
+        }
+        
+        .check-btn {
+            background: #2196F3;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1em;
+            transition: background 0.3s;
+        }
+        
+        .check-btn:hover {
+            background: #1976D2;
+        }
+        
+        .feedback {
+            margin-top: 10px;
+            padding: 12px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        
+        .correct {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #28a745;
+        }
+        
+        .incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #dc3545;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Linear to Quadratic Graphs</h1>
+        <p class="subtitle">Understanding how coefficients shape graphs</p>
+        
+        <div class="info-box">
+            <h3>💡 Key Idea</h3>
+            <p><strong>Letters represent numbers!</strong> When you type a number into the boxes below, you're giving the letter a specific value.</p>
+            <p>The letter <em>m</em> could be 2, or -3, or 0.5 - any number you choose. Same with <em>a</em>, <em>b</em>, and <em>c</em>.</p>
+            <p>Watch how the graph changes as you change these values!</p>
+        </div>
+        
+        <!-- LINEAR SECTION -->
+        <div class="section">
+            <h2>📈 Linear Equations: y = mx + c</h2>
+            
+            <div class="info-box" style="background: #e7f3ff; border-color: #2196F3;">
+                <p style="color: #0d47a1;"><strong>m</strong> is the gradient (slope) - how steep the line is</p>
+                <p style="color: #0d47a1;"><strong>c</strong> is the y-intercept - where the line crosses the y-axis</p>
+            </div>
+            
+            <div class="equation-builder">
+                <span class="label">y</span>
+                <span class="symbol">=</span>
+                <input type="number" id="m-input" value="1" step="0.5">
+                <span class="label">x</span>
+                <span class="symbol">+</span>
+                <input type="number" id="c-input" value="0" step="0.5">
+            </div>
+            
+            <div class="graph-container">
+                <canvas id="linear-canvas" width="500" height="500"></canvas>
+            </div>
+        </div>
+        
+        <!-- QUADRATIC SECTION -->
+        <div class="section">
+            <h2>📊 Quadratic Equations: y = ax² + bx + c</h2>
+            
+            <div class="info-box" style="background: #e7f3ff; border-color: #2196F3;">
+                <p style="color: #0d47a1;"><strong>a</strong> controls whether the parabola opens up (a > 0) or down (a < 0), and how "wide" it is</p>
+                <p style="color: #0d47a1;"><strong>b</strong> affects the position of the vertex (turning point)</p>
+                <p style="color: #0d47a1;"><strong>c</strong> is the y-intercept - where the parabola crosses the y-axis</p>
+            </div>
+            
+            <div class="equation-builder">
+                <span class="label">y</span>
+                <span class="symbol">=</span>
+                <input type="number" id="a-input" value="1" step="0.5">
+                <span class="label">x²</span>
+                <span class="symbol">+</span>
+                <input type="number" id="b-input" value="0" step="0.5">
+                <span class="label">x</span>
+                <span class="symbol">+</span>
+                <input type="number" id="c-quad-input" value="0" step="0.5">
+            </div>
+            
+            <div class="graph-container">
+                <canvas id="quadratic-canvas" width="500" height="500"></canvas>
+            </div>
+        </div>
+        
+        <!-- PRACTICE SECTION -->
+        <div class="practice-section">
+            <h3>✏️ Practice: Match the Graph</h3>
+            <p style="margin-bottom: 20px; color: #0d47a1;">Look at each graph and find the equation that matches it.</p>
+            
+            <!-- Linear Problems -->
+            <div class="problem">
+                <div class="problem-header">Linear Problem 1: Find m and c</div>
+                <canvas class="problem-canvas" id="linear-prob1" width="400" height="400"></canvas>
+                <div class="answer-section">
+                    <span style="font-size: 1.2em; font-weight: bold;">y =</span>
+                    <input type="number" id="ans-l1-m" step="0.1" placeholder="m">
+                    <span style="font-size: 1.2em;">x +</span>
+                    <input type="number" id="ans-l1-c" step="0.1" placeholder="c">
+                    <button class="check-btn" onclick="checkLinear(1, 2, 1)">Check</button>
+                </div>
+                <div id="feedback-l1" class="feedback" style="display: none;"></div>
+            </div>
+            
+            <div class="problem">
+                <div class="problem-header">Linear Problem 2: Find m and c</div>
+                <canvas class="problem-canvas" id="linear-prob2" width="400" height="400"></canvas>
+                <div class="answer-section">
+                    <span style="font-size: 1.2em; font-weight: bold;">y =</span>
+                    <input type="number" id="ans-l2-m" step="0.1" placeholder="m">
+                    <span style="font-size: 1.2em;">x +</span>
+                    <input type="number" id="ans-l2-c" step="0.1" placeholder="c">
+                    <button class="check-btn" onclick="checkLinear(2, -1, 3)">Check</button>
+                </div>
+                <div id="feedback-l2" class="feedback" style="display: none;"></div>
+            </div>
+            
+            <div class="problem">
+                <div class="problem-header">Linear Problem 3: Find m and c</div>
+                <canvas class="problem-canvas" id="linear-prob3" width="400" height="400"></canvas>
+                <div class="answer-section">
+                    <span style="font-size: 1.2em; font-weight: bold;">y =</span>
+                    <input type="number" id="ans-l3-m" step="0.1" placeholder="m">
+                    <span style="font-size: 1.2em;">x +</span>
+                    <input type="number" id="ans-l3-c" step="0.1" placeholder="c">
+                    <button class="check-btn" onclick="checkLinear(3, 0.5, -2)">Check</button>
+                </div>
+                <div id="feedback-l3" class="feedback" style="display: none;"></div>
+            </div>
+            
+            <!-- Quadratic Problems -->
+            <div class="problem">
+                <div class="problem-header">Quadratic Problem 1: Find a, b, and c</div>
+                <canvas class="problem-canvas" id="quad-prob1" width="400" height="400"></canvas>
+                <div class="answer-section">
+                    <span style="font-size: 1.2em; font-weight: bold;">y =</span>
+                    <input type="number" id="ans-q1-a" step="0.1" placeholder="a">
+                    <span style="font-size: 1.2em;">x² +</span>
+                    <input type="number" id="ans-q1-b" step="0.1" placeholder="b">
+                    <span style="font-size: 1.2em;">x +</span>
+                    <input type="number" id="ans-q1-c" step="0.1" placeholder="c">
+                    <button class="check-btn" onclick="checkQuadratic(1, 1, 0, -4)">Check</button>
+                </div>
+                <div id="feedback-q1" class="feedback" style="display: none;"></div>
+            </div>
+            
+            <div class="problem">
+                <div class="problem-header">Quadratic Problem 2: Find a, b, and c</div>
+                <canvas class="problem-canvas" id="quad-prob2" width="400" height="400"></canvas>
+                <div class="answer-section">
+                    <span style="font-size: 1.2em; font-weight: bold;">y =</span>
+                    <input type="number" id="ans-q2-a" step="0.1" placeholder="a">
+                    <span style="font-size: 1.2em;">x² +</span>
+                    <input type="number" id="ans-q2-b" step="0.1" placeholder="b">
+                    <span style="font-size: 1.2em;">x +</span>
+                    <input type="number" id="ans-q2-c" step="0.1" placeholder="c">
+                    <button class="check-btn" onclick="checkQuadratic(2, -1, 0, 4)">Check</button>
+                </div>
+                <div id="feedback-q2" class="feedback" style="display: none;"></div>
+            </div>
+            
+            <div class="problem">
+                <div class="problem-header">Quadratic Problem 3: Find a, b, and c</div>
+                <canvas class="problem-canvas" id="quad-prob3" width="400" height="400"></canvas>
+                <div class="answer-section">
+                    <span style="font-size: 1.2em; font-weight: bold;">y =</span>
+                    <input type="number" id="ans-q3-a" step="0.1" placeholder="a">
+                    <span style="font-size: 1.2em;">x² +</span>
+                    <input type="number" id="ans-q3-b" step="0.1" placeholder="b">
+                    <span style="font-size: 1.2em;">x +</span>
+                    <input type="number" id="ans-q3-c" step="0.1" placeholder="c">
+                    <button class="check-btn" onclick="checkQuadratic(3, 0.5, -2, 1)">Check</button>
+                </div>
+                <div id="feedback-q3" class="feedback" style="display: none;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Helper function to draw graph axes and grid
+        function drawAxes(ctx, width, height, scale) {
+            const centerX = width / 2;
+            const centerY = height / 2;
+            
+            // Clear canvas
+            ctx.fillStyle = 'white';
+            ctx.fillRect(0, 0, width, height);
+            
+            // Draw grid
+            ctx.strokeStyle = '#e9ecef';
+            ctx.lineWidth = 1;
+            for (let i = -10; i <= 10; i++) {
+                // Vertical lines
+                ctx.beginPath();
+                ctx.moveTo(centerX + i * scale, 0);
+                ctx.lineTo(centerX + i * scale, height);
+                ctx.stroke();
+                
+                // Horizontal lines
+                ctx.beginPath();
+                ctx.moveTo(0, centerY + i * scale);
+                ctx.lineTo(width, centerY + i * scale);
+                ctx.stroke();
+            }
+            
+            // Draw axes
+            ctx.strokeStyle = '#333';
+            ctx.lineWidth = 2;
+            
+            // X-axis
+            ctx.beginPath();
+            ctx.moveTo(0, centerY);
+            ctx.lineTo(width, centerY);
+            ctx.stroke();
+            
+            // Y-axis
+            ctx.beginPath();
+            ctx.moveTo(centerX, 0);
+            ctx.lineTo(centerX, height);
+            ctx.stroke();
+            
+            // Labels
+            ctx.fillStyle = '#333';
+            ctx.font = '14px Arial';
+            ctx.fillText('x', width - 20, centerY - 10);
+            ctx.fillText('y', centerX + 10, 20);
+            
+            return { centerX, centerY };
+        }
+        
+        // Draw linear graph
+        function drawLinear() {
+            const canvas = document.getElementById('linear-canvas');
+            const ctx = canvas.getContext('2d');
+            const m = parseFloat(document.getElementById('m-input').value) || 0;
+            const c = parseFloat(document.getElementById('c-input').value) || 0;
+            
+            const scale = 40;
+            const { centerX, centerY } = drawAxes(ctx, canvas.width, canvas.height, scale);
+            
+            // Draw line
+            ctx.strokeStyle = '#667eea';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            
+            const xMin = -canvas.width / 2 / scale;
+            const xMax = canvas.width / 2 / scale;
+            
+            for (let x = xMin; x <= xMax; x += 0.1) {
+                const y = m * x + c;
+                const px = centerX + x * scale;
+                const py = centerY - y * scale;
+                
+                if (x === xMin) {
+                    ctx.moveTo(px, py);
+                } else {
+                    ctx.lineTo(px, py);
+                }
+            }
+            ctx.stroke();
+        }
+        
+        // Draw quadratic graph
+        function drawQuadratic() {
+            const canvas = document.getElementById('quadratic-canvas');
+            const ctx = canvas.getContext('2d');
+            const a = parseFloat(document.getElementById('a-input').value) || 1;
+            const b = parseFloat(document.getElementById('b-input').value) || 0;
+            const c = parseFloat(document.getElementById('c-quad-input').value) || 0;
+            
+            const scale = 40;
+            const { centerX, centerY } = drawAxes(ctx, canvas.width, canvas.height, scale);
+            
+            // Draw parabola
+            ctx.strokeStyle = '#667eea';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            
+            const xMin = -canvas.width / 2 / scale;
+            const xMax = canvas.width / 2 / scale;
+            
+            let started = false;
+            for (let x = xMin; x <= xMax; x += 0.05) {
+                const y = a * x * x + b * x + c;
+                const px = centerX + x * scale;
+                const py = centerY - y * scale;
+                
+                if (py >= -50 && py <= canvas.height + 50) {
+                    if (!started) {
+                        ctx.moveTo(px, py);
+                        started = true;
+                    } else {
+                        ctx.lineTo(px, py);
+                    }
+                }
+            }
+            ctx.stroke();
+        }
+        
+        // Store original problem coefficients
+        const problemData = {
+            'linear-prob1': { type: 'linear', coeffs: [2, 1] },
+            'linear-prob2': { type: 'linear', coeffs: [-1, 3] },
+            'linear-prob3': { type: 'linear', coeffs: [0.5, -2] },
+            'quad-prob1': { type: 'quadratic', coeffs: [1, 0, -4] },
+            'quad-prob2': { type: 'quadratic', coeffs: [-1, 0, 4] },
+            'quad-prob3': { type: 'quadratic', coeffs: [0.5, -2, 1] }
+        };
+        
+        // Draw practice problem graphs with optional user attempt overlay
+        function drawPracticeProblem(canvasId, type, coeffs, userCoeffs = null) {
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext('2d');
+            const scale = 35;
+            const { centerX, centerY } = drawAxes(ctx, canvas.width, canvas.height, scale);
+            
+            const xMin = -canvas.width / 2 / scale;
+            const xMax = canvas.width / 2 / scale;
+            
+            // Draw user's attempt first (if provided) - in red/dashed
+            if (userCoeffs) {
+                ctx.strokeStyle = '#ff6b6b';
+                ctx.lineWidth = 2;
+                ctx.setLineDash([5, 5]);
+                ctx.beginPath();
+                
+                let started = false;
+                
+                if (type === 'linear') {
+                    const [m, c] = userCoeffs;
+                    for (let x = xMin; x <= xMax; x += 0.1) {
+                        const y = m * x + c;
+                        const px = centerX + x * scale;
+                        const py = centerY - y * scale;
+                        
+                        if (x === xMin) {
+                            ctx.moveTo(px, py);
+                        } else {
+                            ctx.lineTo(px, py);
+                        }
+                    }
+                } else if (type === 'quadratic') {
+                    const [a, b, c] = userCoeffs;
+                    for (let x = xMin; x <= xMax; x += 0.05) {
+                        const y = a * x * x + b * x + c;
+                        const px = centerX + x * scale;
+                        const py = centerY - y * scale;
+                        
+                        if (py >= -50 && py <= canvas.height + 50) {
+                            if (!started) {
+                                ctx.moveTo(px, py);
+                                started = true;
+                            } else {
+                                ctx.lineTo(px, py);
+                            }
+                        }
+                    }
+                }
+                ctx.stroke();
+                ctx.setLineDash([]);
+            }
+            
+            // Draw target graph - in blue/solid
+            ctx.strokeStyle = '#2196F3';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            
+            let started = false;
+            
+            if (type === 'linear') {
+                const [m, c] = coeffs;
+                for (let x = xMin; x <= xMax; x += 0.1) {
+                    const y = m * x + c;
+                    const px = centerX + x * scale;
+                    const py = centerY - y * scale;
+                    
+                    if (x === xMin) {
+                        ctx.moveTo(px, py);
+                    } else {
+                        ctx.lineTo(px, py);
+                    }
+                }
+            } else if (type === 'quadratic') {
+                const [a, b, c] = coeffs;
+                for (let x = xMin; x <= xMax; x += 0.05) {
+                    const y = a * x * x + b * x + c;
+                    const px = centerX + x * scale;
+                    const py = centerY - y * scale;
+                    
+                    if (py >= -50 && py <= canvas.height + 50) {
+                        if (!started) {
+                            ctx.moveTo(px, py);
+                            started = true;
+                        } else {
+                            ctx.lineTo(px, py);
+                        }
+                    }
+                }
+            }
+            ctx.stroke();
+            
+            // Add legend if user attempt is shown
+            if (userCoeffs) {
+                ctx.font = '12px Arial';
+                
+                // Target line legend
+                ctx.strokeStyle = '#2196F3';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(10, 20);
+                ctx.lineTo(40, 20);
+                ctx.stroke();
+                ctx.fillStyle = '#2196F3';
+                ctx.fillText('Target', 45, 24);
+                
+                // User attempt legend
+                ctx.strokeStyle = '#ff6b6b';
+                ctx.lineWidth = 2;
+                ctx.setLineDash([5, 5]);
+                ctx.beginPath();
+                ctx.moveTo(10, 40);
+                ctx.lineTo(40, 40);
+                ctx.stroke();
+                ctx.setLineDash([]);
+                ctx.fillStyle = '#ff6b6b';
+                ctx.fillText('Your attempt', 45, 44);
+            }
+        }
+        
+        // Check linear answer
+        function checkLinear(problemNum, correctM, correctC) {
+            const m = parseFloat(document.getElementById(`ans-l${problemNum}-m`).value);
+            const c = parseFloat(document.getElementById(`ans-l${problemNum}-c`).value);
+            const feedback = document.getElementById(`feedback-l${problemNum}`);
+            const canvasId = `linear-prob${problemNum}`;
+            
+            // Redraw with user's attempt overlaid
+            if (!isNaN(m) && !isNaN(c)) {
+                drawPracticeProblem(canvasId, 'linear', [correctM, correctC], [m, c]);
+            }
+            
+            const isCorrect = Math.abs(m - correctM) < 0.2 && Math.abs(c - correctC) < 0.2;
+            
+            feedback.style.display = 'block';
+            if (isCorrect) {
+                feedback.className = 'feedback correct';
+                feedback.textContent = `✓ Correct! y = ${correctM}x + ${correctC}`;
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = '✗ Not quite. Your attempt is shown in red dashed line. Compare it to the blue target line.';
+            }
+        }
+        
+        // Check quadratic answer
+        function checkQuadratic(problemNum, correctA, correctB, correctC) {
+            const a = parseFloat(document.getElementById(`ans-q${problemNum}-a`).value);
+            const b = parseFloat(document.getElementById(`ans-q${problemNum}-b`).value);
+            const c = parseFloat(document.getElementById(`ans-q${problemNum}-c`).value);
+            const feedback = document.getElementById(`feedback-q${problemNum}`);
+            const canvasId = `quad-prob${problemNum}`;
+            
+            // Redraw with user's attempt overlaid
+            if (!isNaN(a) && !isNaN(b) && !isNaN(c)) {
+                drawPracticeProblem(canvasId, 'quadratic', [correctA, correctB, correctC], [a, b, c]);
+            }
+            
+            const isCorrect = Math.abs(a - correctA) < 0.2 && 
+                            Math.abs(b - correctB) < 0.2 && 
+                            Math.abs(c - correctC) < 0.2;
+            
+            feedback.style.display = 'block';
+            if (isCorrect) {
+                feedback.className = 'feedback correct';
+                feedback.textContent = `✓ Correct! y = ${correctA}x² + ${correctB}x + ${correctC}`;
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = '✗ Not quite. Your attempt is shown in red dashed line. Compare it to the blue target curve.';
+            }
+        }
+        
+        // Event listeners
+        document.getElementById('m-input').addEventListener('input', drawLinear);
+        document.getElementById('c-input').addEventListener('input', drawLinear);
+        document.getElementById('a-input').addEventListener('input', drawQuadratic);
+        document.getElementById('b-input').addEventListener('input', drawQuadratic);
+        document.getElementById('c-quad-input').addEventListener('input', drawQuadratic);
+        
+        // Initial draws
+        drawLinear();
+        drawQuadratic();
+        
+        // Draw practice problems
+        drawPracticeProblem('linear-prob1', 'linear', [2, 1]);
+        drawPracticeProblem('linear-prob2', 'linear', [-1, 3]);
+        drawPracticeProblem('linear-prob3', 'linear', [0.5, -2]);
+        drawPracticeProblem('quad-prob1', 'quadratic', [1, 0, -4]);
+        drawPracticeProblem('quad-prob2', 'quadratic', [-1, 0, 4]);
+        drawPracticeProblem('quad-prob3', 'quadratic', [0.5, -2, 1]);
+    </script>
+</body>
+</html>
